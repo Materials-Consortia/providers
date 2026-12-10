@@ -18,3 +18,4 @@
 
 /index-metadbs/:providerid/versions
   Content-Type: text/csv; header=present
+
