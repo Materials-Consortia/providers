@@ -1,20 +1,18 @@
-# The exclamation mark at the end of the HTTP code is to make sure
-# the redirect is always followed even if there is a file at that page.
-# See https://docs.netlify.com/routing/redirects/rewrites-proxies/#shadowing
+# Serve the registry and version list at their public URLs.
+/versions        /src/versions.csv             200
+/providers.json  /src/links/v1/providers.json  200
+/v1/links        /src/links/v1/providers.json  200
+/v1/info         /src/info/v1/info.json        200
 
-# Returning 200 just returns the content without doing a HTTP redirect, i.e.
-# without changing the URL, that is what we want to achieve here
-# https://docs.netlify.com/routing/redirects/redirect-options/#http-status-codes
-/versions	/src/versions.csv	200
-/providers.json	/src/links/v1/providers.json	200
-/v1/links	/src/links/v1/providers.json	200
-/v1/info	/src/info/v1/info.json	200
+# Serve each provider's index meta-database at its public URLs.
+/index-metadbs/:providerid/versions        /src/versions.csv                                200
+/index-metadbs/:providerid/:version/links  /src/index-metadbs/:providerid/:version/links.json 200
+/index-metadbs/:providerid/:version/info   /src/index-metadbs/:providerid/:version/info.json  200
 
-# Provide redirects for index meta-databases (removing the JSON at the end)
-/index-metadbs/:providerid/versions /src/versions.csv 200
-/index-metadbs/:providerid/:version/links /src/index-metadbs/:providerid/:version/links.json 200
-/index-metadbs/:providerid/:version/info /src/index-metadbs/:providerid/:version/info.json 200
+# Support the trailing-slash URLs advertised on the landing page.
+/index-metadbs/:providerid/:version/links/ /index-metadbs/:providerid/:version/links 308
+/index-metadbs/:providerid/:version/info/  /index-metadbs/:providerid/:version/info  308
 
-# Redirect bare/versioned base URLs to a helpful landing page
-/index-metadbs/:providerid /src/landing_page.html 200
-/index-metadbs/:providerid/v1/ /src/landing_page.html 200
+# Serve the HTML landing page at each provider's base URL.
+/index-metadbs/:providerid     /src/landing_page 200
+/index-metadbs/:providerid/v1/ /src/landing_page 200
