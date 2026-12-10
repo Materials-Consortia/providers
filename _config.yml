@@ -2,3 +2,4 @@ plugins:
   - jekyll-readme-index
 include:
   - _redirects
+  - _headers
