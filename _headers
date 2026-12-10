@@ -1,0 +1,20 @@
+/providers.json
+  Content-Type: application/vnd.api+json
+
+/v1/links
+  Content-Type: application/vnd.api+json
+
+/v1/info
+  Content-Type: application/vnd.api+json
+
+/index-metadbs/:providerid/:version/links
+  Content-Type: application/vnd.api+json
+
+/index-metadbs/:providerid/:version/info
+  Content-Type: application/vnd.api+json
+
+/versions
+  Content-Type: text/csv; header=present
+
+/index-metadbs/:providerid/versions
+  Content-Type: text/csv; header=present
