@@ -208,11 +208,11 @@
     },
     {
       "type": "links",
-      "id": "nmd",
+      "id": "nomad",
       "attributes": {
         "name": "novel materials discovery (NOMAD)",
         "description": "A FAIR data sharing platform for materials science data",
-        "base_url": "https://providers.optimade.org/index-metadbs/nmd",
+        "base_url": "https://nomad-lab.eu/optimade",
         "homepage": "https://nomad-lab.eu",
         "link_type": "external"
       }
@@ -337,6 +337,6 @@
         "homepage": "https://www.anyterial.se",
         "link_type": "external"
       }
-    }      
+    }
   ]
 }
